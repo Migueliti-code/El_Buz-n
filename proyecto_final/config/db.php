@@ -1,0 +1,24 @@
+<?php
+$DB_HOST = 'localhost';
+$DB_NAME = 'denuncias_db';
+$DB_USER = 'root'; 
+$DB_PASS = ''; 
+
+$is_dev_mode = true; 
+
+try {
+    $pdo = new PDO("mysql:host=$DB_HOST;dbname=$DB_NAME;charset=utf8mb4", $DB_USER, $DB_PASS, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+} catch (PDOException $e) {
+    if ($is_dev_mode) {
+        die("DB connection failed: " . $e->getMessage());
+    } else {
+        // SEGURIDAD: No mostrar error de DB en producción
+        error_log("Fallo crítico de conexión a la DB: " . $e->getMessage());
+        http_response_code(500);
+        die("Error interno del servidor. Por favor, inténtalo más tarde.");
+    }
+}
+?>

@@ -1,0 +1,13 @@
+:root {
+  --bg: #f3f6f9; 
+  --card: #ffffff; 
+  --muted: #666; 
+
+  --accent-color: #667eea; 
+ 
+  --accent1: linear-gradient(135deg, var(--accent-color) 0%, #764ba2 100%); 
+  
+  --shadow: 0 6px 18px rgba(44, 62, 80, 0.08); 
+  --radius: 14px; 
+  --max-width: 1100px; 
+}
